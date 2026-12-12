@@ -380,16 +380,17 @@ if submitted:
         if discount_note:
             st.info(discount_note)
 
-        st.subheader("📋 Rincian Estimasi Biaya Per Komponen")
-        breakdown_df = pd.DataFrame([
-            {
-                "Komponen / Item Pekerjaan": item["Komponen / Item"],
-                "Estimasi Minimum": format_idr(item["Min (IDR)"]),
-                "Estimasi Maksimum": format_idr(item["Max (IDR)"]),
-            }
-            for item in breakdown
-        ])
-        st.table(breakdown_df)
+     st.subheader("📋 Rincian Estimasi Biaya Per Komponen")
+     table_md = "| Komponen / Item Pekerjaan | Estimasi Minimum | Estimasi Maksimum |\n"
+     table_md += "| :--- | :--- | :--- |\n"
+     for item in breakdown:
+         table_md += (
+             f"| {item['Komponen / Item']} "
+             f"| {format_idr(item['Min (IDR)'])} "
+             f"| {format_idr(item['Max (IDR)'])} |\n"
+         )
+     st.markdown(table_md)
+
         st.caption(
             "*Catatan: Prediksi status maintenance dihasilkan oleh model Decision Tree, sedangkan "
             "estimasi biaya dihitung secara rule-based berdasarkan spesifikasi kendaraan, kondisi komponen, garansi, dan perlindungan asuransi.*"

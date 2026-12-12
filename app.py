@@ -388,10 +388,10 @@ if submitted:
               f"| {item['Komponen / Item']} "
               f"| {format_idr(item['Min (IDR)'])} "
               f"| {format_idr(item['Max (IDR)'])} |\n"
-             )
-          st.markdown(table_md)
+          )
+      st.markdown(table_md)
 
-          st.caption(
+        st.caption(
             "*Catatan: Prediksi status maintenance dihasilkan oleh model Decision Tree, sedangkan "
             "estimasi biaya dihitung secara rule-based berdasarkan spesifikasi kendaraan, kondisi komponen, garansi, dan perlindungan asuransi.*"
         )

@@ -380,7 +380,7 @@ if submitted:
         if discount_note:
             st.info(discount_note)
 
-    st.subheader("📋 Rincian Estimasi Biaya Per Komponen")
+     st.subheader("📋 Rincian Estimasi Biaya Per Komponen")
     table_md = "| Komponen / Item Pekerjaan | Estimasi Minimum | Estimasi Maksimum |\n"
     table_md += "| :--- | :--- | :--- |\n"
     for item in breakdown:

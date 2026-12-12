@@ -126,7 +126,7 @@ def estimate_repair_cost(
         discount_rate += ins_disc
         notes.append(f"Perlindungan Asuransi (-{int(ins_disc * 100)}%)")
 
-    # Batasi total potongan maksimal 60% agar tetap realistis (biaya risiko sendiri / deductible)
+    # Batasi total potongan maksimal 60% agar tetap realistis
     discount_rate = min(discount_rate, 0.60)
 
     discount_note = None
@@ -380,16 +380,16 @@ if submitted:
         if discount_note:
             st.info(discount_note)
 
-      st.subheader("📋 Rincian Estimasi Biaya Per Komponen")
-      table_md = "| Komponen / Item Pekerjaan | Estimasi Minimum | Estimasi Maksimum |\n"
-      table_md += "| :--- | :--- | :--- |\n"
-      for item in breakdown:
-          table_md += (
-              f"| {item['Komponen / Item']} "
-              f"| {format_idr(item['Min (IDR)'])} "
-              f"| {format_idr(item['Max (IDR)'])} |\n"
-          )
-      st.markdown(table_md)
+        st.subheader("📋 Rincian Estimasi Biaya Per Komponen")
+        table_md = "| Komponen / Item Pekerjaan | Estimasi Minimum | Estimasi Maksimum |\n"
+        table_md += "| :--- | :--- | :--- |\n"
+        for item in breakdown:
+            table_md += (
+                f"| {item['Komponen / Item']} "
+                f"| {format_idr(item['Min (IDR)'])} "
+                f"| {format_idr(item['Max (IDR)'])} |\n"
+            )
+        st.markdown(table_md)
 
         st.caption(
             "*Catatan: Prediksi status maintenance dihasilkan oleh model Decision Tree, sedangkan "
